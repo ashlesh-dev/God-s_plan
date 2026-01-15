@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God's Plan BABY</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+        const Sparkles = ({ className, ...props }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        );
+        const Plus = ({ className, ...props }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        );
+        const Trash2 = ({ className, ...props }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+        );
+        const Shuffle = ({ className, ...props }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><polyline points="18 2 22 6 18 10"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><polyline points="18 14 22 18 18 22"/></svg>
+        );
+
+        function GodsPlanApp() {
+          const [numOptions, setNumOptions] = useState(3);
+          const [numChoices, setNumChoices] = useState(1);
+          const [options, setOptions] = useState(['', '', '']);
+          const [results, setResults] = useState([]);
+          const [isAnimating, setIsAnimating] = useState(false);
+
+          const handleNumOptionsChange = (value) => {
+            const num = parseInt(value) || 1;
+            setNumOptions(num);
+            setOptions(Array(num).fill('').map((_, i) => options[i] || ''));
+            setResults([]);
+          };
+
+          const handleOptionChange = (index, value) => {
+            const newOptions = [...options];
+            newOptions[index] = value;
+            setOptions(newOptions);
+          };
+
+          const addOption = () => {
+            setNumOptions(numOptions + 1);
+            setOptions([...options, '']);
+          };
+
+          const removeOption = (index) => {
+            if (numOptions > 1) {
+              setNumOptions(numOptions - 1);
+              setOptions(options.filter((_, i) => i !== index));
+              setResults([]);
+            }
+          };
+
+          const makeDecision = () => {
+            const filledOptions = options.filter(opt => opt.trim() !== '');
+            
+            if (filledOptions.length === 0) {
+              alert('Please enter at least one option!');
+              return;
+            }
+
+            if (numChoices > filledOptions.length) {
+              alert(`You can't choose ${numChoices} items from ${filledOptions.length} options!`);
+              return;
+            }
+
+            setIsAnimating(true);
+            setResults([]);
+
+            setTimeout(() => {
+              const shuffled = [...filledOptions].sort(() => Math.random() - 0.5);
+              const chosen = shuffled.slice(0, numChoices);
+              setResults(chosen);
+              setIsAnimating(false);
+            }, 2000);
+          };
+
+          const reset = () => {
+            setOptions(Array(numOptions).fill(''));
+            setResults([]);
+          };
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 py-8 px-4">
+              <div className="max-w-3xl mx-auto">
+                <div className="text-center mb-8 animate-fade-in">
+                  <div className="flex items-center justify-center gap-3 mb-3">
+                    <Sparkles className="text-yellow-400 w-10 h-10" />
+                    <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500">
+                      God's Plan BABY
+                    </h1>
+                    <Sparkles className="text-yellow-400 w-10 h-10" />
+                  </div>
+                  <p className="text-purple-200 text-lg font-medium">Let fate decide your destiny</p>
+                </div>
+
+                <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-8 border border-white/20">
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                      <label className="block text-white font-semibold mb-2 text-sm">
+                        Number of Options
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        value={numOptions}
+                        onChange={(e) => handleNumOptionsChange(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-white/20 text-white border-2 border-white/30 focus:border-yellow-400 focus:outline-none font-semibold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-white font-semibold mb-2 text-sm">
+                        How Many to Choose
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max={numOptions}
+                        value={numChoices}
+                        onChange={(e) => setNumChoices(Math.min(parseInt(e.target.value) || 1, numOptions))}
+                        className="w-full px-4 py-3 rounded-xl bg-white/20 text-white border-2 border-white/30 focus:border-yellow-400 focus:outline-none font-semibold"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 mb-6">
+                    <label className="block text-white font-semibold mb-3">
+                      Enter Your Options
+                    </label>
+                    {options.map((option, index) => (
+                      <div key={index} className="flex gap-2">
+                        <input
+                          type="text"
+                          value={option}
+                          onChange={(e) => handleOptionChange(index, e.target.value)}
+                          placeholder={`Option ${index + 1}`}
+                          className="flex-1 px-4 py-3 rounded-xl bg-white/20 text-white placeholder-white/50 border-2 border-white/30 focus:border-pink-400 focus:outline-none font-medium"
+                        />
+                        {numOptions > 1 && (
+                          <button
+                            onClick={() => removeOption(index)}
+                            className="px-4 py-3 bg-red-500/20 hover:bg-red-500/40 text-red-200 rounded-xl transition-all duration-300 border-2 border-red-400/30"
+                          >
+                            <Trash2 className="w-5 h-5" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-3 mb-6">
+                    <button
+                      onClick={addOption}
+                      className="flex-1 px-6 py-3 bg-green-500/20 hover:bg-green-500/40 text-green-200 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-2 border-2 border-green-400/30"
+                    >
+                      <Plus className="w-5 h-5" />
+                      Add Option
+                    </button>
+                    <button
+                      onClick={reset}
+                      className="flex-1 px-6 py-3 bg-orange-500/20 hover:bg-orange-500/40 text-orange-200 rounded-xl font-bold transition-all duration-300 border-2 border-orange-400/30"
+                    >
+                      Reset
+                    </button>
+                  </div>
+
+                  <button
+                    onClick={makeDecision}
+                    disabled={isAnimating}
+                    className="w-full py-4 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 hover:from-yellow-500 hover:via-pink-600 hover:to-purple-700 text-white rounded-xl font-black text-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg flex items-center justify-center gap-3"
+                  >
+                    {isAnimating ? (
+                      <>
+                        <Shuffle className="w-6 h-6 animate-spin" />
+                        Deciding...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-6 h-6" />
+                        Let God Decide!
+                        <Sparkles className="w-6 h-6" />
+                      </>
+                    )}
+                  </button>
+
+                  {results.length > 0 && !isAnimating && (
+                    <div className="mt-8 animate-fade-in">
+                      <h3 className="text-white font-bold text-2xl mb-4 text-center">
+                        🎉 God Has Chosen 🎉
+                      </h3>
+                      <div className="space-y-3">
+                        {results.map((result, index) => (
+                          <div
+                            key={index}
+                            className="bg-gradient-to-r from-yellow-400/20 to-pink-500/20 backdrop-blur border-2 border-yellow-400/50 rounded-xl p-5 text-center animate-bounce-in"
+                            style={{ animationDelay: `${index * 0.2}s` }}
+                          >
+                            <span className="text-white font-bold text-xl">
+                              {numChoices > 1 && `#${index + 1}: `}
+                              {result}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-center mt-6 text-purple-200 text-sm">
+                  <p>✨ Trust the process, embrace the chaos ✨</p>
+                </div>
+              </div>
+
+              <style>{`
+                @keyframes fade-in {
+                  from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                  }
+                  to {
+                    opacity: 1;
+                    transform: translateY(0);
+                  }
+                }
+
+                @keyframes bounce-in {
+                  0% {
+                    opacity: 0;
+                    transform: scale(0.5);
+                  }
+                  50% {
+                    transform: scale(1.1);
+                  }
+                  100% {
+                    opacity: 1;
+                    transform: scale(1);
+                  }
+                }
+
+                .animate-fade-in {
+                  animation: fade-in 0.6s ease-out;
+                }
+
+                .animate-bounce-in {
+                  animation: bounce-in 0.6s ease-out forwards;
+                  opacity: 0;
+                }
+              `}</style>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<GodsPlanApp />);
+    </script>
+</body>
+</html>
